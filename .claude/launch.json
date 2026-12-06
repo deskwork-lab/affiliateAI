@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-site",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-W", "ignore", "-m", "affiliate_ai", "--demo", "serve", "--port", "8765"],
+      "port": 8765
+    }
+  ]
+}

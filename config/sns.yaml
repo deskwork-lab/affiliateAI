@@ -1,0 +1,33 @@
+# ============================================================
+#  SNS 自動投稿の設定
+#  SNS ではアフィリエイトリンクを直接貼らず、ブログ記事へ誘導します
+#  （プラットフォーム規約・信頼性・ステマ規制の観点で安全）。
+# ============================================================
+
+# 投稿に必ず付ける広告表記（ステマ規制対応）
+disclosure_tag: "#PR"
+
+# 全投稿に付けるハッシュタグ（多すぎると逆効果。2つ程度推奨）
+hashtags: ["#在宅ワーク", "#デスク環境"]
+
+# 記事URLに utm パラメータを付けてアクセス解析で流入元を区別する
+utm: true
+
+# 新しく公開された記事をデプロイ直後に告知する
+announce_new_articles: true
+announce_max_per_run: 3
+
+# 過去記事の定期再紹介（social.yml のスケジュールで実行）
+promote:
+  enabled: true
+  min_days_between_same_article: 14   # 同じ記事を再紹介するまでの最短日数
+
+platforms:
+  bluesky:
+    enabled: true       # .env: BLUESKY_HANDLE / BLUESKY_APP_PASSWORD（無料）
+  threads:
+    enabled: true       # .env: THREADS_USER_ID / THREADS_ACCESS_TOKEN（無料）
+  x:
+    # X API は従量課金（2026年時点）。URL付き投稿は通常投稿より高額な場合があるため初期値はOFF。
+    # .env: X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_TOKEN_SECRET
+    enabled: false

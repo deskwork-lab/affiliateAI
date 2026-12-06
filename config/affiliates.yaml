@@ -1,0 +1,44 @@
+# ============================================================
+#  アフィリエイト（ASP）設定
+#  APIキーやIDは .env（GitHub では Secrets）に入れ、このファイルには書かないでください。
+# ============================================================
+
+# 全ページ冒頭に表示する広告表記（ステマ規制対応。消さないでください）
+disclosure_text: "本ページはプロモーション（広告）を含みます。"
+
+# ------------------------------------------------------------
+#  楽天アフィリエイト + 楽天市場商品検索API
+#  .env: RAKUTEN_APPLICATION_ID / RAKUTEN_ACCESS_KEY / RAKUTEN_AFFILIATE_ID
+#  ※ 2026年に API の接続先と認証方式が変わりました（openapi.rakuten.co.jp + accessKey + Referer）。
+#    アプリ設定の「許可するWebサイト」に site.base_url のドメインを登録してください。
+# ------------------------------------------------------------
+rakuten:
+  enabled: true
+  endpoint: "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20220601"
+  sort: "-reviewCount"        # standard | -reviewCount | -reviewAverage | +itemPrice など
+  min_review_count: 10        # レビュー数がこれ未満の商品は候補から外す
+  min_review_average: 3.8     # 平均評価がこれ未満の商品は候補から外す
+  search_hits: 30             # 1回の検索で取得する件数（最大30）
+
+# ------------------------------------------------------------
+#  Amazonアソシエイト
+#  .env: AMAZON_ASSOCIATE_TAG（例: yourtag-22）
+#  商品ごとに「Amazonで探す」ボタン（タグ付き検索リンク）を表示します。
+# ------------------------------------------------------------
+amazon:
+  enabled: true
+
+# ------------------------------------------------------------
+#  A8.net / もしもアフィリエイト / バリューコマース などで提携した案件
+#  提携が承認されたら、管理画面で発行されたリンクをここに登録します。
+#  keywords のいずれかが記事のキーワード・タグ・タイトルに含まれると、記事内で紹介候補になります。
+# ------------------------------------------------------------
+offers:
+  - id: "sample-furniture-rental"
+    enabled: false                 # 提携・登録したら true に
+    name: "（例）家具・家電のサブスク〇〇"
+    url: "https://px.a8.net/svt/ejp?a8mat=XXXXXXXX"
+    impression_pixel: ""           # A8 の計測用 1x1 画像URL（任意）
+    description: "デスクやチェアを月額でレンタルできるサービス。購入前に試したい人向け。"
+    keywords: ["デスク", "チェア", "昇降デスク"]
+    cta: "公式サイトで料金を見る"

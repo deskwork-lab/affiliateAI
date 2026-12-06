@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ site.name }}</h1>
+    <p>{{ site.tagline }}</p>
+  </div>
+</section>
+<div class="wrap">
+  <p class="pr-bar">{{ disclosure }}</p>
+  <h2 class="section-title">新着記事</h2>
+  {% include "partials/article_list.html" %}
+</div>
+{% endblock %}

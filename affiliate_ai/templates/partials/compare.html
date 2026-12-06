@@ -1,0 +1,17 @@
+<div class="compare-wrap">
+<table class="compare">
+  <thead><tr><th>商品</th><th>価格（税込）</th><th>評価</th><th>レビュー数</th><th>リンク</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+  <tr>
+    <td class="c-name">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="56" height="56">{% endif %}<span>{{ p.name }}</span></td>
+    <td>{{ p.price | yen }}</td>
+    <td>{% if p.review_count %}★ {{ '%.2f' % p.review_average }}{% else %}—{% endif %}</td>
+    <td>{{ '{:,}'.format(p.review_count) if p.review_count else '—' }}</td>
+    <td><a class="btn btn-rakuten btn-sm" href="{{ p.url }}" rel="sponsored noopener" target="_blank">楽天</a>{% if p.amazon_url %} <a class="btn btn-amazon btn-sm" href="{{ p.amazon_url }}" rel="sponsored noopener" target="_blank">Amazon</a>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="compare-note">価格・評価は{{ (products | first).fetched_at }}時点の楽天市場の情報です。</p>

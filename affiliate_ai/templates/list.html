@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}の記事一覧｜{{ site.name }}{% endblock %}
+{% block description %}{{ title }}に関する比較・選び方の記事一覧です。{% endblock %}
+{% block main %}
+<div class="wrap">
+  <nav class="breadcrumb"><a href="{{ url('/') }}">ホーム</a> › {{ title }}</nav>
+  <p class="pr-bar">{{ disclosure }}</p>
+  <h1 class="page-title">{{ title }}</h1>
+  {% include "partials/article_list.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+<div class="offer-box">
+  <p class="offer-label">PR</p>
+  <p class="offer-name">{{ o.name }}</p>
+  {% if o.description %}<p class="offer-desc">{{ o.description }}</p>{% endif %}
+  <a class="btn btn-offer" href="{{ o.url }}" rel="sponsored noopener" target="_blank">{{ o.cta or '公式サイトを見る' }}</a>
+</div>

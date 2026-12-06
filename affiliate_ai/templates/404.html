@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}ページが見つかりません｜{{ site.name }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<div class="wrap article-wrap">
+  <h1 class="page-title">ページが見つかりません</h1>
+  <p>お探しのページは移動または削除された可能性があります。<a href="{{ url('/') }}">トップページ</a>からお探しください。</p>
+</div>
+{% endblock %}

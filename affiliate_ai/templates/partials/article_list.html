@@ -1,0 +1,20 @@
+{% if articles %}
+<ul class="article-list">
+  {% for a in articles %}
+  <li class="article-item">
+    <a href="{{ url('/articles/' ~ a.slug ~ '/') }}">
+      {% set img = (a.meta.products or []) | selectattr('image') | map(attribute='image') | first %}
+      <div class="thumb">{% if img %}<img src="{{ img }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">{{ site.name }}</span>{% endif %}</div>
+      <div class="ai-body">
+        <span class="cat-label">{{ a.meta.category }}</span>{% if not a.published %}<span class="draft-label">下書き</span>{% endif %}
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.meta.description }}</p>
+        <time datetime="{{ a.meta.updated or a.meta.date }}">{{ a.meta.updated or a.meta.date }} 更新</time>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">まだ記事がありません。</p>
+{% endif %}

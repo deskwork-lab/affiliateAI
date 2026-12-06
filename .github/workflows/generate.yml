@@ -1,0 +1,93 @@
+# 毎朝、キーワード調査 → 記事生成 を行う。
+#  publish_mode: pr     → 記事を「auto/articles」ブランチの PR にまとめる（マージ = 公開）
+#  publish_mode: auto   → main に直接コミットして即デプロイ
+#  publish_mode: manual → 下書きとして main にコミット（approve コマンドで公開）
+name: Generate articles
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎日 06:00 JST
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "生成する記事数（0 = 設定値）"
+        default: "0"
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.commit.outputs.published }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Prepare branch
+        id: mode
+        run: |
+          MODE=$(python -m affiliate_ai config-get content.publish_mode)
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          git config user.name "affiliate-ai-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$MODE" = "pr" ]; then
+            if git ls-remote --exit-code --heads origin auto/articles >/dev/null; then
+              git checkout -B auto/articles origin/auto/articles
+              git merge --no-edit origin/main
+            else
+              git checkout -b auto/articles
+            fi
+          fi
+
+      - name: Research & write
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+        run: python -m affiliate_ai daily --count "${{ github.event.inputs.count || 0 }}" --report "$RUNNER_TEMP/report.md"
+
+      - name: Commit / open PR
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          git add content data
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "記事を自動生成 ($(date +%F))"
+          if [ "$MODE" = "pr" ]; then
+            git push origin auto/articles
+            if [ "$(gh pr view auto/articles --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+              gh pr comment auto/articles --body-file "$RUNNER_TEMP/report.md"
+            else
+              gh pr create --base main --head auto/articles \
+                --title "📝 自動生成記事のレビュー" --body-file "$RUNNER_TEMP/report.md"
+            fi
+          else
+            git push origin HEAD:main
+            [ "$MODE" = "auto" ] && echo "published=true" >> "$GITHUB_OUTPUT" || true
+          fi
+
+  deploy:
+    needs: generate
+    if: needs.generate.outputs.published == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

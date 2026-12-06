@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.name }}｜{{ site.tagline }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.tagline }}{% endblock %}">
+<link rel="canonical" href="{{ canonical }}">
+{% block robots %}{% endblock %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+{% block og_image %}{% endblock %}
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ url('/feed.xml') }}">
+<link rel="stylesheet" href="{{ url('/static/style.css') }}">
+{% if analytics.ga4_id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics.ga4_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ analytics.ga4_id }}');</script>
+{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ url('/') }}">{{ site.name }}</a>
+    <nav class="cat-nav" aria-label="カテゴリ">
+      {% for c in categories %}<a href="{{ url('/category/' ~ c.slug ~ '/') }}">{{ c.name }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-links">
+      <a href="{{ url('/about/') }}">運営者情報</a>
+      <a href="{{ url('/privacy/') }}">プライバシーポリシー・免責事項</a>
+      <a href="{{ url('/feed.xml') }}">RSS</a>
+    </nav>
+    <p class="footer-note">当サイトはアフィリエイトプログラムを利用して商品を紹介しています。{% if amazon_enabled %}Amazonのアソシエイトとして、{{ site.name }}は適格販売により収入を得ています。{% endif %}</p>
+    <p class="copyright">&copy; {{ year }} {{ site.name }}</p>
+  </div>
+</footer>
+{% if analytics.cloudflare_token %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ analytics.cloudflare_token }}"}'></script>
+{% endif %}
+</body>
+</html>

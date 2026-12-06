@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}運営者情報｜{{ site.name }}{% endblock %}
+{% block main %}
+<div class="wrap article-wrap">
+  <h1 class="page-title">運営者情報</h1>
+  <div class="article-body">
+    <table>
+      <tr><th>サイト名</th><td>{{ site.name }}</td></tr>
+      <tr><th>運営者</th><td>{{ site.author }}</td></tr>
+      <tr><th>URL</th><td>{{ abs_url('/') }}</td></tr>
+      <tr><th>お問い合わせ</th><td>{% if '@' in site.contact %}{{ site.contact }}{% else %}<a href="{{ site.contact }}" rel="noopener" target="_blank">お問い合わせフォーム</a>{% endif %}</td></tr>
+    </table>
+    <h2>サイトについて</h2>
+    <p>{{ site.name }}は、{{ site.tagline }}です。商品のスペックや価格、購入者のレビュー傾向をもとに、選ぶときのポイントを分かりやすく整理してお届けします。</p>
+    <h2>編集方針</h2>
+    <ul>
+      <li>実際に試していない商品について、体験したかのような記述はしません。</li>
+      <li>価格・評価は記事作成時点の販売ページの情報を記載し、定期的に更新します。</li>
+      <li>メリットだけでなく、注意点や向いていない人についても記載します。</li>
+      <li>記事の作成にはAIを活用し、公開前に内容を確認しています。</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

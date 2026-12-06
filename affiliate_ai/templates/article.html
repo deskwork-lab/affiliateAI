@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ a.title }}｜{{ site.name }}{% endblock %}
+{% block description %}{{ m.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block robots %}{% if draft %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block og_image %}{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ jsonld | safe }}</script>{% endblock %}
+{% block main %}
+<div class="wrap article-wrap">
+  <nav class="breadcrumb"><a href="{{ url('/') }}">ホーム</a> › <a href="{{ url('/category/' ~ m.category_slug ~ '/') }}">{{ m.category }}</a></nav>
+  {% if draft %}<p class="draft-bar">この記事は下書きです（公開前のプレビュー）。</p>{% endif %}
+  <p class="pr-bar">{{ disclosure }}</p>
+  <article>
+    <header class="article-header">
+      <span class="cat-label">{{ m.category }}</span>
+      <h1>{{ a.title }}</h1>
+      <p class="dates">
+        <time datetime="{{ m.date }}">公開 {{ m.date }}</time>
+        {% if m.updated and m.updated != m.date %}<time datetime="{{ m.updated }}">更新 {{ m.updated }}</time>{% endif %}
+        <span>{{ site.author }}</span>
+      </p>
+    </header>
+    {% if body.toc %}
+    <details class="toc" open>
+      <summary>目次</summary>
+      <ul>
+        {% for h in body.toc %}
+        <li><a href="#{{ h.id }}">{{ h.name }}</a>
+          {% if h.children %}<ul>{% for c in h.children %}<li><a href="#{{ c.id }}">{{ c.name }}</a></li>{% endfor %}</ul>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    <div class="article-body">
+      {{ body.html | safe }}
+    </div>
+    <aside class="article-notes">
+      <p>※ 価格・在庫・仕様は記事作成時点の情報です。最新の情報は各販売ページでご確認ください。</p>
+      <p>※ 評価・レビュー件数は楽天市場の表示に基づきます。</p>
+      {% if ai_disclosure %}<p>※ この記事は公開情報と商品データをもとに、AIを活用して作成し編集部が確認しています。</p>{% endif %}
+    </aside>
+  </article>
+  {% if related %}
+  <section class="related">
+    <h2>あわせて読みたい</h2>
+    <ul>{% for r in related %}<li><a href="{{ url('/articles/' ~ r.slug ~ '/') }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+{% for px in offer_pixels %}<img src="{{ px }}" width="1" height="1" alt="" style="border:0">{% endfor %}
+{% endblock %}
