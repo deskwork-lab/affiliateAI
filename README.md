@@ -86,7 +86,7 @@ git remote add origin https://github.com/<ユーザー名>/affiliateAI.git && gi
 GitHub のリポジトリ画面で次を設定:
 
 1. **Settings → Pages → Source** を「GitHub Actions」に
-2. **Settings → Actions → General → Workflow permissions** を「Read and write」にし、「Allow GitHub Actions to create and approve pull requests」にチェック
+2. **Settings → Actions → General → Workflow permissions** で「Allow GitHub Actions to create and approve pull requests」にチェックして Save（既定の権限は「Read」のままでOK。各ワークフローが必要な書き込み権限を個別に宣言しています）
 3. **Settings → Secrets and variables → Actions** に `.env.example` の項目を登録（最低限 `ANTHROPIC_API_KEY` と楽天の3つ）
 
 ### 4. 設定ファイルを編集
