@@ -8,7 +8,7 @@ site:
   tagline: "在宅ワークを快適にする、デスク環境・ガジェットの比較ガイド"
   # 公開URL（末尾スラッシュなし）。GitHub Pages なら https://<ユーザー名>.github.io/<リポジトリ名>
   # 独自ドメインを使う場合は https://example.com のように書き換える
-  base_url: "https://maty1129.github.io/affiliateAI"
+  base_url: "https://deskwork-lab.github.io/affiliateAI"
   language: "ja"
   author: "デスクワーク・ラボ編集部"
   # お問い合わせ先（Googleフォーム等のURL、またはメールアドレス）。ASPの審査で必要になることが多い
